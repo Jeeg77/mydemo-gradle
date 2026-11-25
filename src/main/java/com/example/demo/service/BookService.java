@@ -6,6 +6,8 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
+
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import com.example.demo.entity.Book;
 import com.example.demo.repository.BookRepository;
@@ -27,34 +29,42 @@ public class BookService {
 		this.elasticsearchClient = elasticsearchClient;
 	}
 
+	@PreAuthorize("hasAnyRole('USER', 'ADMIN')")
 	public List<Book> listAllBooks() {
 		return SortingItems.mergeBooks(repository.findAll());
 	}
 
+	@PreAuthorize("hasAnyRole('USER', 'ADMIN')")
 	public Set<Book> setAllBooks() {
 		return SortingItems.setBooks(repository.findAll());
 	}
 
+	@PreAuthorize("hasAnyRole('USER', 'ADMIN')")
 	public Map<Integer, Book> mapAllBooks() {
 		return SortingItems.mapBooks(repository.findAll());
 	}
 
+	@PreAuthorize("hasAnyRole('USER', 'ADMIN')")
 	public Optional<Book> findBookById(String id) {
 		return repository.findById(id);
 	}
 
+	@PreAuthorize("hasRole('ADMIN')")
 	public Book createBook(Book book) {
 		return repository.save(book);
 	}
 
+	@PreAuthorize("hasRole('ADMIN')")
 	public Book updateBook(Book book) {
 		return repository.save(book);
 	}
 
+	@PreAuthorize("hasRole('ADMIN')")
 	public void removeBook(String id) {
 		repository.deleteById(id);
 	}
 
+	@PreAuthorize("hasAnyRole('USER', 'ADMIN')")
 	public List<Book> findBooksByAuthor(String author) throws ElasticsearchException, IOException {
 
 		SearchResponse<Book> response = elasticsearchClient

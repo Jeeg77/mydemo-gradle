@@ -2,7 +2,6 @@ package com.example.demo.client;
 
 import com.example.demo.dto.ChatRequest;
 import com.example.demo.dto.ChatResponse;
-
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;

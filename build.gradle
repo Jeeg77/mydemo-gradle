@@ -22,10 +22,16 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter'
     implementation 'org.springframework.boot:spring-boot-starter-web'
     implementation 'org.springframework.boot:spring-boot-starter-data-elasticsearch'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc'
     implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.5.0'
     implementation 'co.elastic.clients:elasticsearch-java:8.13.4'
 
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
+
+    runtimeOnly 'org.postgresql:postgresql'
 }
 
 tasks.named('test') {
@@ -40,7 +46,7 @@ bootJar {
     archiveFileName = 'app.jar'
     // mainClassName può essere definito opzionalmente
     // Uncomment se vuoi essere esplicito:
-    // mainClass = 'com.example.YourApplication'
+    //mainClass = 'com.example.demo.MydemoGradleApiApplication'
 }
 
 // Task utile per Heroku/CI

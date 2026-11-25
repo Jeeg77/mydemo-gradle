@@ -2,10 +2,19 @@ server:
   port: 8080
 
 spring:
+  config:
+    import: optional:file:.env[.properties]
+
   elasticsearch:
-    uris: ${ELASTICSEARCH_HOST:http://localhost:9200}
-    username: ${ELASTICSEARCH_USERNAME:elastic}
-    password: ${ELASTICSEARCH_PASSWORD:HYxhqLGzvE-HQbo+f3eY}
+    uris: ${ELASTICSEARCH_HOST}
+    username: ${ELASTICSEARCH_USERNAME}
+    password: ${ELASTICSEARCH_PASSWORD}
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}?sslmode=require
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
 
   application:
     name: books-api
@@ -15,6 +24,10 @@ springdoc:
     enabled: true
   swagger-ui:
     enabled: true
+
+supabase:
+  url: ${SUPABASE_URL}
+  publishable-key: ${SUPABASE_PUBLISHABLE_KEY}
 
 ai-service:
   base-url: http://localhost:8000

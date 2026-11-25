@@ -17,4 +17,15 @@ public class RestClientConfig {
                 .baseUrl(baseUrl)
                 .build();
     }
+
+    @Bean("supabaseRestClient")
+    public RestClient supabaseRestClient(
+            @Value("${supabase.url}") String supabaseUrl,
+            @Value("${supabase.publishable-key}") String publishableKey) {
+
+        return RestClient.builder()
+                .baseUrl(supabaseUrl)
+                .defaultHeader("apikey", publishableKey)
+                .build();
+    }
 }
