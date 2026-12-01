@@ -13,11 +13,11 @@ import org.elasticsearch.client.RestClientBuilder;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import java.nio.charset.StandardCharsets;
+//import java.nio.charset.StandardCharsets;
 import java.security.KeyManagementException;
 import java.security.KeyStoreException;
 import java.security.NoSuchAlgorithmException;
-import java.util.Base64;
+//import java.util.Base64;
 
 @Configuration
 public class ElasticSearchConfig {
@@ -80,8 +80,12 @@ public class ElasticSearchConfig {
         return new HttpHost(host, port, scheme);
     }
 
-    private String basicAuthHeader(String username, String password) {
-        String credentials = username + ":" + password;
-        return "Basic " + Base64.getEncoder().encodeToString(credentials.getBytes(StandardCharsets.UTF_8));
-    }
+    /*
+     * private String basicAuthHeader(String username, String password) {
+     * String credentials = username + ":" + password;
+     * return "Basic " +
+     * Base64.getEncoder().encodeToString(credentials.getBytes(StandardCharsets.
+     * UTF_8));
+     * }
+     */
 }
